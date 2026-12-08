@@ -9,12 +9,12 @@ const PORT = 3000;
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// GET / — страница с формой
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// POST /calculate-bmi — валидация, расчёт и вывод результата
+
 app.post('/calculate-bmi', (req, res) => {
   const weight = parseFloat(req.body.weight);
   const height = parseFloat(req.body.height);

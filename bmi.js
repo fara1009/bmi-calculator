@@ -1,6 +1,4 @@
-// Логика расчёта BMI (не зависит от Express)
 
-// Проверяет, что значение это конечное положительное число
 function isPositiveNumber(value) {
   return Number.isFinite(value) && value > 0;
 }

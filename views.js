@@ -1,5 +1,3 @@
-// Сборка HTML-страниц
-
 function renderPage(title, content) {
   return `
     <!DOCTYPE html>
