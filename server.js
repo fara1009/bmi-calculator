@@ -4,13 +4,9 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-// Parse form data into req.body
 app.use(express.urlencoded({ extended: false }));
-
-// Serve static files (CSS) from the public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Builds a simple HTML page around the given content
 function renderPage(title, content) {
   return `
     <!DOCTYPE html>
@@ -31,17 +27,14 @@ function renderPage(title, content) {
   `;
 }
 
-// GET / - show the form
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// POST /calculate-bmi - validate input, calculate BMI, show result
 app.post('/calculate-bmi', (req, res) => {
   const weight = parseFloat(req.body.weight); // kg
   const height = parseFloat(req.body.height); // cm
 
-  // Validation: both values must be positive numbers
   if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
     return res.status(400).send(
       renderPage('Error', `
@@ -53,11 +46,9 @@ app.post('/calculate-bmi', (req, res) => {
     );
   }
 
-  // Convert height from cm to meters and calculate BMI
   const heightM = height / 100;
   const bmi = weight / (heightM * heightM);
 
-  // Determine category
   let category;
   let cssClass;
 
