@@ -10,7 +10,7 @@ body {
   align-items: center;
   padding: 16px;
   font-family: Arial, Helvetica, sans-serif;
-  background: #f0f4f8;
+  background: linear-gradient(135deg, #e091dc 0%, #822c4d 100%);  
   color: #2d3748;
 }
 
@@ -59,7 +59,7 @@ button {
   font-size: 1rem;
   font-weight: bold;
   color: #ffffff;
-  background: #3182ce;
+  background: #e268a1;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -67,7 +67,7 @@ button {
 }
 
 button:hover {
-  background: #2b6cb0;
+  background: #b02b69;
 }
 
 .result {
@@ -88,11 +88,10 @@ button:hover {
   font-size: 1.2rem;
 }
 
-/* Цвета по категориям */
 .result.underweight {
   background: #ebf8ff;
-  border-color: #3182ce;
-  color: #2c5282;
+  border-color: #d84389;
+  color: #862150;
 }
 
 .result.normal {
